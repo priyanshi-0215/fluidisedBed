@@ -1,0 +1,35 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| OpenFOAM 14: Pressure probes for fluidized-bed analysis                    |
+\*---------------------------------------------------------------------------*/
+
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      functions;
+}
+
+// Sample pressure fields at points inside the bed
+pressureProbes
+{
+    type            probes;
+    libs            ("libsampling.so");
+
+    // Save data every time step that is written
+    writeControl    writeTime;
+
+    // Sample the physical pressure field and modified pressure field
+    fields          (p p_rgh);
+
+    // Locations are (x y z), in metres
+    probeLocations
+    (
+        (0.075 0.10 0)
+        (0.075 0.15 0)
+        (0.075 0.20 0)
+        (0.075 0.80 0)
+        (0.075 0.85 0)
+        (0.075 0.90 0)
+    );
+}

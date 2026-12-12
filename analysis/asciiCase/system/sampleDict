@@ -1,0 +1,42 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      sampleDict;
+}
+
+interpolationScheme cellPoint;
+
+fields
+(
+    p
+    p_rgh
+);
+
+sets
+(
+    pressureBottom
+    {
+        type    cloud;
+        axis    xyz;
+        points
+        (
+            (0.075 0.10 0)
+            (0.075 0.15 0)
+            (0.075 0.20 0)
+        );
+    }
+
+    pressureTop
+    {
+        type    cloud;
+        axis    xyz;
+        points
+        (
+            (0.075 0.80 0)
+            (0.075 0.85 0)
+            (0.075 0.90 0)
+        );
+    }
+);
